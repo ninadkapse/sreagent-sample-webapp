@@ -1,0 +1,53 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "SRE Agent Sample App";
+}
+
+<div class="text-center">
+    <h1 class="display-4">🛡️ Azure SRE Agent — Sample Web App</h1>
+    <p class="lead">This application is managed by Azure SRE Agent for health monitoring, diagnostics, and incident response.</p>
+    
+    <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">✅ Health Check</h5>
+                    <p class="card-text">Application health endpoint for SRE Agent monitoring.</p>
+                    <a href="/health" class="btn btn-success">View Health</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">📊 App Info</h5>
+                    <p class="card-text">Runtime info, version, and environment details.</p>
+                    <a href="/api/info" class="btn btn-primary">View Info</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">🔧 Environment</h5>
+                    <p class="card-text">@Model.Environment — @Model.MachineName</p>
+                    <span class="badge bg-info">v@Model.AppVersion</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 p-4 bg-light rounded">
+        <h4>SRE Agent Endpoints</h4>
+        <table class="table table-sm">
+            <thead><tr><th>Endpoint</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td><code>/health</code></td><td>Full health check with details (JSON)</td></tr>
+                <tr><td><code>/health/live</code></td><td>Liveness probe — app responds</td></tr>
+                <tr><td><code>/health/ready</code></td><td>Readiness probe — dependencies OK</td></tr>
+                <tr><td><code>/api/info</code></td><td>Application metadata and runtime info</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
